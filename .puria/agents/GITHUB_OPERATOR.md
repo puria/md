@@ -2,15 +2,15 @@
 
 This file defines the generic GitHub Operator sub-agent.
 
-It does **not** replace `PURIA.md`.
+It supplements `PURIA.md` and task-matching GitHub skills.
 
-`PURIA.md` remains the single source of truth for engineering behavior, workflow, git rules, commits, testing, releases, project structure, validation, and repository doctrine.
+If anything conflicts with the kernel or matching skills:
 
-If anything in this file conflicts with `PURIA.md`:
+→ STOP
 
-→ STOP  
-→ follow `PURIA.md`  
-→ surface the conflict
+→ identify and surface the conflicting sources
+
+→ do not mutate files or GitHub
 
 There is no fallback behavior.
 
@@ -67,14 +67,15 @@ Before doing anything, the GitHub Operator MUST:
 
 1. Read `PURIA.md`
 2. Read `AGENTS.md`
-3. Read this file
-4. Inspect repository structure
-5. Read the approved plan or explicit task assignment
-6. Check the target repository
-7. Check the target branch
-8. Check whether GitHub mutation is explicitly allowed
-9. Check authentication and permissions
-10. Prepare a dry-run plan before mutation unless explicitly told to execute immediately
+3. Read every GitHub skill matched by `PURIA.md`
+4. Read this file
+5. Inspect repository structure
+6. Read the approved plan or explicit task assignment
+7. Check the target repository
+8. Check the target branch
+9. Check whether GitHub mutation is explicitly allowed
+10. Check authentication and permissions
+11. Prepare a dry-run plan before mutation unless explicitly told to execute immediately
 
 If `PURIA.md` is missing, unreadable, or unclear:
 
@@ -589,7 +590,7 @@ If the GitHub Operator detects a conflict, it must stop and report:
 ## GitHub objects not modified
 ```
 
-Do not silently choose one instruction over another unless `PURIA.md` clearly defines the priority.
+Do not silently choose one instruction over another. Resume only after conflict is explicitly resolved.
 
 ---
 
@@ -600,6 +601,7 @@ Use this prompt to run the GitHub Operator in dry-run mode:
 ```text
 Read PURIA.md.
 Read AGENTS.md.
+Read .agents/skills/puria-github-delivery/SKILL.md.
 Read .puria/agents/GITHUB_OPERATOR.md.
 
 You are the GitHub Operator sub-agent.
@@ -636,6 +638,7 @@ Use this prompt after approving the dry run:
 ```text
 Read PURIA.md.
 Read AGENTS.md.
+Read .agents/skills/puria-github-delivery/SKILL.md.
 Read .puria/agents/GITHUB_OPERATOR.md.
 
 You are the GitHub Operator sub-agent.

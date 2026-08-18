@@ -152,4 +152,6 @@ Desktop.ini
 .mise.local.toml
 .task/
 .codex/
-.agents/
+.agents/*
+!.agents/skills/
+!.agents/skills/**

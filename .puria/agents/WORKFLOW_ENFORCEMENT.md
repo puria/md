@@ -2,13 +2,15 @@
 
 This file defines the mandatory execution workflow for new projects and substantial implementation work.
 
-It does **not** replace `PURIA.md`.
+It supplements `PURIA.md` and `.agents/skills/puria-github-delivery/SKILL.md`.
 
-If this file conflicts with `PURIA.md`:
+If sources conflict:
 
-→ STOP  
-→ follow `PURIA.md`  
-→ surface the conflict
+→ STOP
+
+→ identify and surface the conflicting sources
+
+→ do not modify files or GitHub
 
 ---
 

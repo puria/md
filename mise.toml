@@ -5,7 +5,7 @@ taplo = "latest"
 
 [tasks.format]
 run = """
-npx --yes prettier --write AGENTS.md PURIA.md '.puria/**/*.md'
+npx --yes prettier --write AGENTS.md PURIA.md '.agents/**/*.md' '.puria/**/*.md'
 taplo format mise.toml
 """
 

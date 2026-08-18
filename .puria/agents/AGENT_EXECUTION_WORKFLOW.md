@@ -2,13 +2,15 @@
 
 This document defines a generic workflow for using agents, sub-agents, GitHub Issues, GitHub Projects, milestones, and pull requests together.
 
-It does **not** replace `PURIA.md`.
+It supplements `PURIA.md` and `.agents/skills/puria-github-delivery/SKILL.md`.
 
-If this document conflicts with `PURIA.md`:
+If this document conflicts with the kernel or matching skill:
 
-→ STOP  
-→ follow `PURIA.md`  
-→ surface the conflict
+→ STOP
+
+→ identify and surface the conflicting sources
+
+→ do not mutate files or GitHub
 
 ---
 

@@ -2,9 +2,9 @@
 
 Use this template for every phase pull request.
 
-This file does not replace `PURIA.md`.
+This file supplements `PURIA.md` and `.agents/skills/puria-github-delivery/SKILL.md`.
 
-If this file conflicts with `PURIA.md`, stop, follow `PURIA.md`, and surface the conflict.
+If sources conflict, stop and surface the conflict without modifying files or GitHub.
 
 ---
 

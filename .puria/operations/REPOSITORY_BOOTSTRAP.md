@@ -2,7 +2,9 @@
 
 This file defines the first action the GitHub Operator must perform on a new repository.
 
-It does not replace `PURIA.md`.
+It supplements `PURIA.md` and `.agents/skills/puria-github-repository/SKILL.md`.
+
+If sources conflict, stop and surface the conflict without mutating files or GitHub.
 
 ---
 

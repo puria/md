@@ -2,7 +2,9 @@
 
 This file defines the required repository-level protection for `main`.
 
-It does not replace `PURIA.md`.
+It supplements `PURIA.md` and `.agents/skills/puria-github-repository/SKILL.md`.
+
+If sources conflict, stop and surface the conflict without mutating files or GitHub.
 
 Agent doctrine is not enough to prevent direct commits. The repository must enforce the workflow technically.
 

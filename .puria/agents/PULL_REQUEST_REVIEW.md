@@ -6,4 +6,6 @@ Agents must prepare tracked tasks and a reviewable pull request for each phase.
 
 Each pull request must explain the implemented work, expected behavior, run commands, manual checks, validation results, tester findings, regression risks, and follow-up work.
 
-This file does not replace `PURIA.md`.
+This file supplements `PURIA.md` and `.agents/skills/puria-github-delivery/SKILL.md`.
+
+If sources conflict, stop and surface the conflict without modifying files or GitHub.

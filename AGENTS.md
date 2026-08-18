@@ -1,37 +1,69 @@
 # AGENTS.md
 
-This repository is governed by `PURIA.md`.
-Agents MUST read `PURIA.md` before any action.
-`PURIA.md` is the single source of truth for agent behavior, engineering style, workflow, git rules, commits, testing, releases, and project-specific doctrine.
-`.puria/design/DESIGN.md` is the design source referenced by `PURIA.md`; agents MUST read it before any task that affects UI, TUI, visual identity, layout, components, typography, or colors.
-`.puria/agents/GITHUB_OPERATOR.md` defines the GitHub Operator sub-agent; agents MUST read it before any task that creates or manages GitHub labels, milestones, issues, projects, branches, or pull requests.
-`.puria/agents/AGENT_EXECUTION_WORKFLOW.md` defines the issue/project/PR execution workflow; agents MUST read it before turning plans into tracked work.
-`.puria/agents/INTEGRATOR.md` defines the final integration agent; agents MUST read it before merging sub-agent outputs into a roadmap or implementation plan.
-`.puria/agents/DEFAULT_PHASE_WORKFLOW.md` defines the mandatory default phase workflow for new projects and substantial work.
-`.puria/operations/BRANCH_PROTECTION.md` defines the required repository-level enforcement for `main`.
-`.puria/operations/REPOSITORY_BOOTSTRAP.md` defines the first GitHub Operator action for new repositories.
-Before doing anything, agents MUST read `PURIA.md`.
+This repository is governed by Puria doctrine.
+
+Before any action, agents MUST read `PURIA.md`. It defines doctrine precedence, mandatory boot behavior, and task-to-skill routing.
+
+Puria doctrine consists of:
+
+- `PURIA.md` as mandatory kernel and router
+- every task-matching `.agents/skills/*/SKILL.md`
+- references that a matching skill marks as required
+
 If `PURIA.md` is missing, unreadable, or unclear:
 
-→ STOP  
-→ DO NOT modify files  
+→ STOP
+
+→ DO NOT modify files or external systems
+
 → report the problem
 
 There is no fallback behavior.
-`PURIA.md` is the only source of truth.
+
+---
+
+## Mandatory Skill Loading
+
+Use `PURIA.md` routing table. Load every matching skill, not only first match.
+
+Available project doctrine skills:
+
+- `.agents/skills/puria-engineering/SKILL.md`
+- `.agents/skills/puria-git/SKILL.md`
+- `.agents/skills/puria-github-repository/SKILL.md`
+- `.agents/skills/puria-github-delivery/SKILL.md`
+- `.agents/skills/puria-go/SKILL.md`
+- `.agents/skills/puria-design/SKILL.md`
+
+Domain rules live in matching skills so unrelated doctrine need not enter context.
+
+---
+
+## Supporting Sources
+
+Matching skills identify when these supporting sources are required:
+
+- `.puria/HITL.md` — non-authoritative human-decision buffer
+- `.puria/design/DESIGN.md` — design-system source
+- `.puria/agents/GITHUB_OPERATOR.md` — GitHub operations role
+- `.puria/agents/AGENT_EXECUTION_WORKFLOW.md` — tracked execution workflow
+- `.puria/agents/INTEGRATOR.md` — integration role
+- `.puria/agents/DEFAULT_PHASE_WORKFLOW.md` — substantial-work phases
+- `.puria/operations/BRANCH_PROTECTION.md` — `main` enforcement
+- `.puria/operations/REPOSITORY_BOOTSTRAP.md` — repository bootstrap
+
+Supporting sources do not override `PURIA.md` or matching skills.
 
 ---
 
 ## Execution
 
-- Do NOT infer conventions
-- Do NOT adopt undocumented patterns
-- Use ONLY rules defined in `PURIA.md`
-- For new projects and substantial work, use the mandatory phase workflow
-- For new repositories, run repository bootstrap before implementation planning
-- Do NOT commit substantial work directly to `main`; use a branch and pull request
+- Do not infer conventions.
+- Do not adopt undocumented patterns.
+- Use only rules in kernel, matching skills, and their required references.
+- Load `puria-git` before any repository mutation.
+- Load `puria-github-delivery` for new projects and substantial work.
+- Load `puria-github-repository` before managing GitHub repository settings.
+- Do not commit substantial work directly to `main`.
 
-If something looks like a convention but is not defined:
-
-→ append it to `.puria/HITL.md`  
-→ do NOT use it
+If instructions conflict, follow `PURIA.md` conflict procedure.

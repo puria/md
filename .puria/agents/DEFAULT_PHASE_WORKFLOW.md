@@ -2,9 +2,9 @@
 
 This document defines the default phase-based workflow for new projects and substantial work.
 
-It does not replace `PURIA.md`.
+It supplements `PURIA.md` and `.agents/skills/puria-github-delivery/SKILL.md`.
 
-If this document conflicts with `PURIA.md`, stop and follow `PURIA.md`.
+If this document conflicts with the kernel or matching skill, stop and surface the conflict without modifying files or GitHub.
 
 ---
 

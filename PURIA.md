@@ -1,29 +1,43 @@
 # PURIA.md
 
-This file defines how work is done in this repository. As per Puria wishes.
+This file is the mandatory doctrine kernel and skill router for this repository.
 
-It is the canonical source of truth for agents, assistants, humans, automation, and future maintainers.
+Puria doctrine consists of:
 
-If another instruction conflicts with this file:
+1. this kernel
+2. every task-matching skill under `.agents/skills/`
+3. references that a matching skill marks as required
 
-→ STOP  
-→ surface the conflict
+If instructions conflict:
+
+→ STOP
+
+→ identify the conflicting sources
+
+→ do not modify files or external systems
+
+→ ask the human to resolve the conflict
+
+There is no fallback behavior.
 
 ---
 
 ## Enforcement Model
 
-All rules in this document are mandatory unless explicitly stated otherwise.
+All kernel rules and all rules in matching skills are mandatory unless explicitly stated otherwise.
 
 If a rule is violated:
 
-→ the task is considered incomplete  
-→ the agent MUST correct it before finishing
+→ the task is incomplete
+
+→ correct the violation before finishing
 
 Agents MUST NOT:
 
-- ignore rules because they were not explicitly mentioned in the prompt
-- assume rules are optional
+- ignore rules because the prompt did not repeat them
+- treat matching skills as optional
+- load unrelated skills merely to find a preferred rule
+- let a domain skill override this kernel
 
 ---
 
@@ -46,544 +60,77 @@ Prefer:
 
 ## Agent Boot Sequence
 
-Before modifying anything:
+Before modifying files or external systems:
 
-1. Read `PURIA.md`
-2. Inspect repository structure
-3. Do NOT infer or adopt undocumented conventions
-4. If a convention is observed but not defined in PURIA.md:
-   → record it in `.puria/HITL.md`
-5. Proceed using ONLY known rules from PURIA.md
-6. Make the smallest safe change
-7. Validate the change
+1. Read `PURIA.md` completely.
+2. Inspect repository structure and current state.
+3. Match the task against the skill routing table.
+4. Read every matching `SKILL.md` completely.
+5. Read every reference that a matching skill marks as required for the task.
+6. Do not infer or adopt undocumented conventions.
+7. If a qualifying undocumented convention is observed, append it to `.puria/HITL.md` according to that file's rules.
+8. Make the smallest safe change.
+9. Validate the change according to matching skills.
 
-Skipping any step is a failure.
-
----
-
-## Default Expectations
-
-Unless explicitly forbidden, every task MUST:
-
-- produce a complete, runnable project
-- include tests for core behavior
-- include `mise.toml` with pinned Go version
-- define required commands as mise tasks in `mise.toml`
-- run `go fix ./...` for Go projects
-- initialize git when creating projects
-- create at least one valid commit
-- leave the repository in a clean state
-
-These requirements apply even if not mentioned in the prompt.
+Skipping any step is failure.
 
 ---
 
-## Git Behavior
+## Skill Routing
 
-Agents MUST NOT push.
+Load all matching skills. Multi-domain tasks require multiple skills.
 
-```sh
-git push
-```
+| Skill                                                                        | Must load when task includes                                                                                                                   |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`puria-engineering`](.agents/skills/puria-engineering/SKILL.md)             | code, architecture, project creation, implementation, tests, build tooling, validation, or engineering planning                                |
+| [`puria-git`](.agents/skills/puria-git/SKILL.md)                             | any file mutation in a Git repository; Git initialization, branches, staging, commits, ignores, secrets checks, or repository cleanliness      |
+| [`puria-github-repository`](.agents/skills/puria-github-repository/SKILL.md) | GitHub repository creation, settings, permissions, merge policy, rulesets, branch protection, or repository bootstrap                          |
+| [`puria-github-delivery`](.agents/skills/puria-github-delivery/SKILL.md)     | substantial work; GitHub labels, milestones, issues, projects, delivery branches, pull requests, reviews, phases, or multi-agent execution     |
+| [`puria-go`](.agents/skills/puria-go/SKILL.md)                               | creation or modification of a Go project, Go source, Go toolchain, Go tests, Go CI, or Go mise tasks                                           |
+| [`puria-design`](.agents/skills/puria-design/SKILL.md)                       | web UI, TUI, visual identity, layout, components, typography, colors, CSS, design-bearing documentation, CLI identity, or web console identity |
 
-is forbidden unless explicitly requested.
+A skill description aids discovery. This table determines mandatory loading.
 
-Before every commit, agents MUST verify the active commit identity.
+If no skill matches, this kernel still applies.
 
-Required identity check:
+---
 
-```sh
-git config user.name
-git config user.email
-```
+## Undocumented Conventions
 
-The identity MUST be the human or project-approved author identity.
+Do not infer conventions or adopt observed patterns that doctrine does not define.
 
-Placeholder, test, example, or unknown identities are forbidden.
+When a pattern qualifies under `.puria/HITL.md`:
 
-Forbidden examples include:
+→ append a factual entry
 
-- `Test User`
-- `test@example.com`
-- `example@example.com`
-- empty `user.name`
-- empty `user.email`
+→ do not use the observation as authority
 
-If the identity is wrong or unclear:
+→ wait for human promotion into doctrine
+
+If a required decision has no documented rule:
 
 → STOP
 
-→ fix the repository-local Git identity or ask the human
-
-→ do NOT commit until the identity is correct
-
-Before every commit, agents MUST run formatting and linting.
-
-Required pre-commit validation:
-
-```sh
-mise run lint
-```
-
-Formatting MUST also be run through the repository-defined formatter before committing.
-
-If the repository has no formatting task or formatter defined:
-
-→ STOP
-
-→ append the missing formatting rule to `.puria/HITL.md`
-
-→ do NOT commit
-
-If formatting or linting fails:
-
-→ STOP
-
-→ fix the issue
-
-→ rerun formatting and linting
-
-→ do NOT commit until both pass
-
-A commit made without successful formatting and linting:
-
-→ FAILURE
+→ ask the human
 
 ---
 
-## Secrets And Ignore Files
+## Scope And Safety
 
-Agents MUST NEVER commit secrets or sensitive data.
-
-Sensitive data includes, but is not limited to:
-
-- `.env`
-- `.env.*`
-- API keys
-- access tokens
-- private keys
-- certificates
-- credentials
-- database dumps
-- production configuration
-- local machine paths containing secrets
-
-Every new project MUST include a secure-by-default `.gitignore` before the first commit.
-
-The `.gitignore` MUST ignore:
-
-- environment files
-- secret files
-- private keys and certificates
-- dependency directories
-- build outputs
-- logs
-- caches
-- editor and operating-system files
-- local database files
-- generated coverage artifacts
-
-Before every commit, agents MUST inspect staged files for secrets and sensitive data.
-
-If a secret or sensitive file is found staged:
-
-→ STOP
-
-→ unstage it
-
-→ add or fix `.gitignore`
-
-→ report the issue
-
-→ do NOT commit until corrected
+- Do not expand scope without approval.
+- Stop and phase oversized work according to `puria-github-delivery`.
+- Do not mutate GitHub or other external systems without explicit authorization.
+- Prefer dry runs for reversible inspection before external mutation.
+- Report blocked validation, unresolved risks, and unexplained repository state.
 
 ---
 
-### Required Git State
-
-A valid project MUST have:
-
-- `.git` initialized
-- files staged
-- at least one commit
-
-If missing:
-
-→ FAILURE
-
----
-
-### Commit Requirement
-
-All commits MUST follow:
-
-- Conventional Commits
-- include `reason` and `prompt`
-
-A repository without commits when expected:
-
-→ FAILURE
-
----
-
-## Commit Style
-
-### Format
-
-```text
-<type>(<scope>): <subject>
-
-reason:
-<why>
-
-prompt:
-<short intent>
-```
-
----
-
-### Rules
-
-- subject MUST be imperative, concise, lowercase
-- MUST include `reason` and `prompt`
-- MUST NOT describe the diff
-- MUST explain intent
-
----
-
-### Constraints
-
-- reason: max 3 lines
-- prompt: max 2 lines
-
----
-
-### Failure Conditions
-
-A commit is invalid if:
-
-- missing `reason` or `prompt`
-- describes only changes
-- lacks intent
-
----
-
-## Mandatory Project Skeleton (Go)
-
-Every Go project MUST include:
-
-```text
-go.mod
-mise.toml
-.github/workflows/ci.yml
-main.go
-main_test.go
-```
-
-Absence of any:
-
-→ FAILURE
-
----
-
-## Go Toolchain
-
-Every Go project MUST use the Go 1.26 series.
-
-`go.mod` MUST declare:
-
-```go.mod
-go 1.26
-```
-
-`mise.toml` MUST define Go:
-
-```toml
-[tools]
-go = "1.26.2"
-node = "latest"
-```
-
-All project commands MUST be defined as mise tasks in `mise.toml`.
-
-Do not add `Taskfile.yml`.
-
-Do not add `task = "latest"` to `mise.toml`.
-
-If `mise run lint:design` cannot run:
-
-→ mise tasks are not configured correctly
-
-→ the task remains incomplete until corrected
-
----
-
-## Mise Tasks
-
-`mise.toml` MUST include:
-
-```toml
-[tasks.test]
-run = "go test ./..."
-
-[tasks.fix]
-run = "go fix ./..."
-
-[tasks.format]
-run = "gofmt -w ."
-
-[tasks.lint]
-depends = ["lint:design"]
-
-[tasks."lint:design"]
-run = "if [ -f .puria/design/DESIGN.md ]; then npx --yes @google/design.md lint .puria/design/DESIGN.md; fi"
-
-[tasks.run]
-run = "go run ."
-
-[tasks.build]
-run = "go build -o bin/starter ."
-```
-
----
-
-## GitHub Actions
-
-Every Go project MUST include `.github/workflows/ci.yml`.
-
-The GitHub workflow MUST run repository mise tasks.
-
-The GitHub workflow MUST run `go fix ./...` before lint, test, and build.
-
-The workflow MUST include:
-
-```yaml
-name: ci
-
-on:
-  pull_request:
-  push:
-    branches:
-      - main
-
-jobs:
-  ci:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: jdx/mise-action@v2
-
-      - run: mise run fix
-      - run: git diff --exit-code
-      - run: mise run lint
-      - run: mise run test
-      - run: mise run build
-```
-
-If `go fix ./...` modifies files:
-
-→ the workflow MUST fail
-
-→ the branch MUST be updated with the generated fixes
-
-→ validation MUST be rerun
-
----
-
-## Design Source
-
-All Puria design MUST be neubrutalist.
-
-If a task includes any web UI:
-
-→ follow `https://neubrutalism.com` as the design reference
-
-If a task includes TUI design:
-
-→ apply neubrutalist principles to the terminal interface
-
-Required neubrutalist traits:
-
-- thick, explicit borders
-- hard offset shadows where the medium supports them
-- square or near-square corners
-- flat high-contrast color
-- bold typography
-- visible structure
-- clear hierarchy
-- no gradients
-- no soft, blurred, polished-neutral styling
-
-If the project uses Svelte:
-
-→ prefer existing neobrutalist Svelte components when they fit the task
-
-If existing components do not fit:
-
-→ implement custom components that follow the same neubrutalist design rules
-
-`.puria/design/DESIGN.md` defines the mandatory Puria neubrutalist design system.
-
-Agents MUST read `.puria/design/DESIGN.md` before any task that affects web UI, TUI, visual identity, layout, components, typography, colors, or design-bearing documentation.
-
-If `.puria/design/DESIGN.md` is present:
-
-→ it is the source of truth for design
-
-→ agents MUST follow it
-
-→ `mise.toml` MUST include `node = "latest"`
-
-→ agents MUST validate it through `mise run lint`
-
-→ `mise run lint` MUST depend on `lint:design`
-
-→ `mise run lint:design` MUST run `npx --yes @google/design.md lint .puria/design/DESIGN.md`
-
-If `.puria/design/DESIGN.md` is absent:
-
-→ do not infer a design system
-
-→ do not create one unless explicitly requested
-
----
-
-## Testing Requirement
-
-All executable code MUST have tests.
-
-A task is incomplete if:
-
-- no tests exist
-- tests do not cover core behavior
-
----
-
-## Repository Cleanliness
-
-Forbidden:
-
-- binaries in repo root
-- logs
-- temp folders
-- test artifacts
-
-Before completion:
-
-```sh
-git status --short
-```
-
-must be clean or explained.
-
----
-
-## Engineering Style
-
-Prefer:
-
-- standard library
-- small interfaces
-- explicit errors
-- deterministic behavior
-
-Avoid:
-
-- unnecessary dependencies
-- magic
-- over-engineering
-
----
-
-## Planning Policy
-
-Large tasks MUST be broken down.
-
-Agents MUST:
-
-- stop on oversized tasks
-- propose phases
-- agree before changing direction
-
----
-
-## CLI Identity / ASCII Art
-
-CLI tools MUST include ASCII art header.
-
-Missing ASCII art:
-
-→ FAILURE
-
----
-
-## Web Identity / Console Signature
-
-Web apps MUST include styled console signature.
-
-Missing console identity:
-
-→ FAILURE
-
-## Required Developer Tools
-
-If a repository requires a command to operate, that command MUST be declared in `mise.toml`.
-
-A tool is required if it is used by:
-
-- `mise.toml`
-- tests
-- build commands
-- lint commands
-- release commands
-- validation instructions
-
-Missing required tools in `mise.toml`:
-
-→ FAILURE
-
----
-
-## Standard Go mise.toml
-
-Every Go project MUST declare Go and all required commands in `mise.toml`:
-
-```toml
-[tools]
-go = "1.26.2"
-node = "latest"
-
-[tasks.fix]
-run = "go fix ./..."
-
-[tasks.format]
-run = "gofmt -w ."
-
-[tasks.test]
-run = "go test ./..."
-
-[tasks.lint]
-depends = ["lint:design"]
-
-[tasks."lint:design"]
-run = "if [ -f .puria/design/DESIGN.md ]; then npx --yes @google/design.md lint .puria/design/DESIGN.md; fi"
-
-[tasks.run]
-run = "go run ."
-
-[tasks.build]
-run = "go build -o bin/starter ."
-```
-
-Agents MUST NOT create `Taskfile.yml`.
-
-Agents MUST NOT add `task = "latest"` to `mise.toml`.
-
-Then:
-
-```sh
-mise tasks
-```
-
-MUST show the required project commands.
+## Completion
+
+A task is complete only when:
+
+- matching doctrine was followed
+- requested behavior or documentation is complete
+- required validation passed or a blocker is explicitly reported
+- changed files and external mutations are reported
+- remaining repository state is clean or explained

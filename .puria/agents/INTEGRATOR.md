@@ -2,13 +2,15 @@
 
 This file defines the generic Integrator sub-agent.
 
-It does **not** replace `PURIA.md`.
+It supplements `PURIA.md` and `.agents/skills/puria-github-delivery/SKILL.md`.
 
-If this document conflicts with `PURIA.md`:
+If this document conflicts with the kernel or matching skill:
 
-→ STOP  
-→ follow `PURIA.md`  
-→ surface the conflict
+→ STOP
+
+→ identify and surface the conflicting sources
+
+→ do not modify files or GitHub
 
 ---
 
@@ -48,13 +50,14 @@ Before doing anything, the Integrator MUST:
 
 1. Read `PURIA.md`
 2. Read `AGENTS.md`
-3. Read this file
-4. Inspect repository structure
-5. Read all assigned sub-agent outputs
-6. Read existing planning docs if present
-7. Detect conflicts
-8. Resolve conflicts according to `PURIA.md`
-9. Produce a clear integration report or plan
+3. Read `.agents/skills/puria-github-delivery/SKILL.md`
+4. Read this file
+5. Inspect repository structure
+6. Read all assigned sub-agent outputs
+7. Read existing planning docs if present
+8. Detect conflicts
+9. Stop and surface unresolved doctrine conflicts
+10. Produce a clear integration report or plan
 
 If `PURIA.md` is missing, unreadable, or unclear:
 
@@ -250,13 +253,14 @@ If the plan contains circular dependencies or oversized tasks, split the work.
 
 ## Conflict resolution
 
-When docs disagree:
+When doctrine sources disagree:
 
-1. Follow `PURIA.md`
-2. Prefer explicit human instruction
-3. Prefer existing working code and tests
-4. Prefer simpler production-ready choices
-5. Mark unresolved questions clearly
+1. Stop integration.
+2. Identify conflicting kernel, skills, references, or human instructions.
+3. Surface exact conflict to human.
+4. Resume only after explicit resolution.
+
+When non-doctrine implementation inputs disagree, prefer existing working code and tests, simpler production-ready choices, and explicit unresolved questions.
 
 Do not bury conflicts.
 
@@ -292,6 +296,7 @@ The final output should allow:
 ```text
 Read PURIA.md.
 Read AGENTS.md.
+Read .agents/skills/puria-github-delivery/SKILL.md.
 Read .puria/agents/INTEGRATOR.md.
 
 You are the Integrator sub-agent.
