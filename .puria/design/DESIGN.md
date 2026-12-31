@@ -1,45 +1,45 @@
 ---
 version: alpha
-name: Puria Neubrutalist
+name: Puria Skeuomorphic Neumorphic
 description: Mandatory visual identity for every Puria web UI, TUI, and design-bearing artifact.
 colors:
-  primary: "#000000"
-  secondary: "#FFFDF5"
-  tertiary: "#FFD23F"
-  accent-pink: "#FF6B6B"
-  accent-blue: "#74B9FF"
-  accent-green: "#88D498"
-  accent-orange: "#FFA552"
-  accent-lavender: "#B8A9FA"
+  primary: "#2D2D3A"
+  secondary: "#E0E5EC"
+  tertiary: "#A3B1C6"
+  accent-pink: "#F0A0B5"
+  accent-blue: "#A0BFE0"
+  accent-green: "#A8D5BA"
+  accent-orange: "#F0C0A0"
+  accent-lavender: "#C8BFE0"
 typography:
   display:
-    fontFamily: Syne
+    fontFamily: Nunito
     fontSize: 48px
     fontWeight: 800
     lineHeight: 1
     letterSpacing: 0em
   heading:
-    fontFamily: Space Grotesk
+    fontFamily: Nunito Sans
     fontSize: 28px
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: 0em
   body:
-    fontFamily: Inter
+    fontFamily: Nunito Sans
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: 0em
   label:
-    fontFamily: Space Mono
+    fontFamily: Nunito
     fontSize: 12px
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: 0.06em
 rounded:
   none: 0px
-  tight: 2px
-  max: 4px
+  tight: 8px
+  max: 24px
 spacing:
   xs: 4px
   sm: 8px
@@ -51,140 +51,126 @@ components:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.primary}"
     typography: "{typography.body}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.tight}"
     padding: "{spacing.md}"
   button-primary:
-    backgroundColor: "{colors.tertiary}"
+    backgroundColor: "{colors.secondary}"
     textColor: "{colors.primary}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.max}"
     padding: "{spacing.sm}"
   input:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.primary}"
     typography: "{typography.body}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.tight}"
     padding: "{spacing.sm}"
   badge:
-    backgroundColor: "{colors.accent-blue}"
+    backgroundColor: "{colors.secondary}"
     textColor: "{colors.primary}"
     typography: "{typography.label}"
-    rounded: "{rounded.tight}"
+    rounded: "{rounded.max}"
     padding: "{spacing.xs}"
   danger:
     backgroundColor: "{colors.accent-pink}"
     textColor: "{colors.primary}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.tight}"
     padding: "{spacing.sm}"
   success:
     backgroundColor: "{colors.accent-green}"
     textColor: "{colors.primary}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.tight}"
     padding: "{spacing.sm}"
   warning:
     backgroundColor: "{colors.accent-orange}"
     textColor: "{colors.primary}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.tight}"
     padding: "{spacing.sm}"
   tertiary-accent:
     backgroundColor: "{colors.accent-lavender}"
     textColor: "{colors.primary}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.tight}"
     padding: "{spacing.sm}"
 ---
 
-# Puria Neubrutalist Design
+# Puria Skeuomorphic Neumorphic Design
 
 ## Overview
 
-All Puria design is neubrutalist. The interface must declare its structure instead of hiding it: blunt edges, visible borders, flat color, hard offset depth, bold type, and a small number of loud accent colors.
+All Puria design is skeuomorphic neumorphic. The interface must imitate real-world materials instead of hiding them: soft extruded depth, rounded subtle edges, embossed and debossed surfaces, gentle light sourcing, and a restrained palette with tactile contrast.
 
-The design reference is Neubrutalism. Web UI must follow that reference directly. TUI work must translate the same principles into terminal constraints: boxed regions, high contrast, clear hierarchy, explicit grouping, and minimal ornamental softness.
+The design reference is neumorphism (soft UI). Web UI must follow that reference directly. TUI work must translate the same principles into terminal constraints: boxed regions, visible depth, clear hierarchy, explicit grouping, and minimal ornamental harshness.
 
-Design must remain usable. Neubrutalism here means emphatic and structured, not messy, inaccessible, or randomly chaotic.
+Design must remain usable. Neumorphism here means tactile and structured, not low contrast, inaccessible, or randomly soft.
 
 ## Colors
 
-The palette uses a black structural base, warm off-white surfaces, and a limited set of saturated flat accents.
+The palette uses soft off-white structural surfaces with subtle depth tones and a restrained set of muted accents.
 
-- **Primary Black (#000000):** borders, text, shadows, dividers, icons, and structural marks.
-- **Off-White (#FFFDF5):** default page and panel background.
-- **Bold Yellow (#FFD23F):** primary actions, important highlights, and active states.
-- **Coral Pink (#FF6B6B):** destructive actions, warnings, and urgent accents.
-- **Sky Blue (#74B9FF):** secondary highlights, badges, and information states.
-- **Soft Green (#88D498):** success states and positive confirmations.
-- **Orange (#FFA552):** attention accents that are not errors.
-- **Lavender (#B8A9FA):** optional tertiary accent, used sparingly.
+- **Primary (#2D2D3A):** text, icons, and structural marks.
+- **Off-White (#E0E5EC):** default page and panel background.
+- **Soft Accents (#A3B1C6 and others):** highlights, badges, and state accents.
 
-Do not use gradients, translucent glass effects, blur, low-contrast gray-on-gray UI, or ambient shadows.
+Do not use gradients, translucent glass effects, blur, low-contrast gray-on-gray UI, or ambient shadows. Glassmorphism is explicitly forbidden.
 
 ## Typography
 
-Use bold display type for major moments, a strong geometric sans for headings, readable sans text for body copy, and monospace for labels, tokens, and technical metadata.
+Use soft display type for major moments, a strong rounded sans for headings, readable sans text for body copy, and rounded labels for tokens and technical metadata.
 
-- **Display:** Syne 800, large, blunt, and reserved for hero-scale text or major section identity.
-- **Heading:** Space Grotesk 700 for cards, panels, navigation groups, and section headings.
-- **Body:** Inter 400 for readable operational text.
-- **Label:** Space Mono 700 for small labels, badges, counters, metadata, shortcuts, and CLI/TUI identity.
-
-Letter spacing stays at `0` for normal text. Use uppercase sparingly for labels only.
+- **Display:** Nunito 800, large, soft, and reserved for hero-scale text or major section identity.
+- **Heading:** Nunito Sans 700 for cards, panels, navigation groups, and section headings.
+- **Body:** Nunito Sans 400 for readable operational text.
+- **Label:** Nunito 700 for small labels, badges, counters, metadata, shortcuts, and CLI/TUI identity.
 
 ## Layout
 
-Use explicit grids and obvious grouping. Panels, cards, forms, and tool regions should look assembled from discrete blocks.
-
-Layouts may use controlled asymmetry, offsets, or stacked panels, but reading order and task flow must stay predictable. Dense operational screens should prioritize scanability over spectacle.
-
-For TUI work, use box borders, aligned columns, clear section labels, visible focus, and high-contrast state markers.
+Use explicit grids and obvious grouping. Panels, cards, forms, and tool regions should look assembled from discrete soft blocks.
 
 ## Elevation & Depth
 
-Depth is hard, offset, and graphic. Use zero blur.
+Depth is soft, extruded, and tactile. Use subtle dual shadows.
 
-- **Small:** `3px 3px 0 0 #000000` for badges, chips, inline controls, and minor affordances.
-- **Medium:** `5px 5px 0 0 #000000` for buttons, cards, panels, and primary interactive elements.
-- **Large:** `8px 8px 0 0 #000000` for modals, hero elements, overlays, and high-priority focus.
+- **Small:** `3px 3px 6px #b8b9be, -3px -3px 6px #ffffff` for badges, chips, inline controls, and minor affordances.
+- **Medium:** `6px 6px 12px #b8b9be, -6px -6px 12px #ffffff` for buttons, cards, panels, and primary interactive elements.
+- **Large:** `10px 10px 20px #b8b9be, -10px -10px 20px #ffffff` for modals, hero elements, overlays, and high-priority focus.
 
-Do not use soft shadows, ambient elevation, glow, backdrop blur, or glassmorphism.
+Do not use hard offset shadows, soft ambient glass, or glassmorphism.
 
 ## Shapes
 
-Corners are square by default.
+Corners are rounded by default.
 
-- Default radius: `0px`
-- Maximum ordinary radius: `4px`
+- Default radius: `8px`
+- Maximum ordinary radius: `24px`
 - Avoid pills unless the product domain already requires them.
 
-Borders are structural and should usually be `2px` or `3px` solid black. Deviate only for hierarchy or terminal constraints.
+Borders are subtle and should usually be `1px` solid #d1d9e6. Deviate only for hierarchy or terminal constraints.
 
 ## Components
 
-Buttons, inputs, cards, modals, sidebars, tabs, menus, tables, banners, and command surfaces must use visible borders and clear state changes.
+Buttons, inputs, cards, modals, sidebars, tabs, menus, tables, banners, and command surfaces must use soft shadows and clear state changes.
 
-Primary buttons use yellow fill, black border, black text, and hard shadow. Hover or active states may shift the shadow offset, invert colors, or translate the element by a few pixels.
+Primary buttons use secondary fill, primary text, and soft shadow. Hover or active states may invert or press the element.
 
-Inputs use off-white fill, black border, no soft glow, and explicit focus states. Errors must use both color and text or iconography, never color alone.
-
-Svelte projects should prefer existing neobrutalist Svelte components when they fit the task. If they do not fit, build custom components that follow these tokens and rules.
+Inputs use secondary fill, primary text, no soft glow, and explicit focus states. Errors must use both color and text or iconography, never color alone.
 
 ## Do's and Don'ts
 
 Do:
-
-- Use thick borders, hard shadows, flat fills, and obvious grouping.
+- Use soft shadows, rounded corners, flat muted fills, and obvious grouping.
 - Keep body text readable and operational UI scannable.
 - Maintain WCAG AA contrast for body text and interactive controls.
-- Use one neutral base, black structure, and one to three accents per screen.
+- Use one neutral base and one to three accents per screen.
 - Make state, focus, and hierarchy visible.
 
 Don't:
-
-- Use gradients, blurred shadows, glass effects, muted SaaS neutrals, or decorative softness.
+- Use gradients, glassmorphism, blurred glass effects, muted SaaS neutrals, or decorative harshness.
 - Let every element compete at maximum saturation.
 - Sacrifice reading order or task completion for visual attitude.
 - Rely on color alone to communicate meaning.
-- Create a non-neubrutalist UI for Puria projects.
+- Create a non-neumorphic UI for Puria projects.
+- Use glassmorphism anywhere.

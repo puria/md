@@ -25,23 +25,23 @@ If `DESIGN.md` is absent:
 
 ## Visual Direction
 
-All Puria design MUST be neubrutalist.
+All Puria design MUST be skeuomorphic neumorphic. Brutalism and neubrutalism are forbidden. Glassmorphism is forbidden.
 
 Web reference:
 
-- <https://neubrutalism.com>
+- <https://neumorphism.io>
 
 Required traits:
-
-- thick, explicit borders
-- hard offset shadows where medium supports them
-- square or near-square corners
-- flat, high-contrast color
-- bold typography
+- soft, extruded depth
+- subtle rounded corners
+- embossed and debossed surfaces
+- gentle light sourcing
+- tactile, high-contrast text
 - visible structure
 - clear hierarchy
 - no gradients
-- no soft, blurred, polished-neutral styling
+- no harsh, flat, brutally blunt styling
+- no glassmorphism
 
 TUI work translates same principles into terminal constraints:
 
